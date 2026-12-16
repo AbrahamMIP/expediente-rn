@@ -77,6 +77,26 @@ details.card[open]>summary{margin-bottom:10px}
 .pill{display:inline-block;font-size:11px;padding:2px 8px;border-radius:999px;background:#ffffff22;border:1px solid #ffffff44}
 #toast{position:fixed;left:50%;bottom:86px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 14px;border-radius:10px;font-size:13.5px;opacity:0;transition:.25s;pointer-events:none;z-index:40;max-width:92vw}
 #toast.show{opacity:1}
+body.pre .birth{display:none!important}
+body:not(.pre) .preOnly{display:none!important}
+body.pre .fullOnly{display:none!important}
+.modecard{border:2px solid var(--pri)}
+.modeseg{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.modeseg input{display:none}
+.modeseg label{border:1px solid #c9d4e0;border-radius:10px;padding:10px 8px;text-align:center;font-weight:700;font-size:14px;cursor:pointer;background:#fff;color:var(--ink)}
+.modeseg input:checked+label{background:var(--pri);border-color:var(--pri);color:#fff}
+.cases{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+.case{border:1px solid var(--line);border-radius:10px;padding:8px 10px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
+.case.cur{border-color:var(--pri);background:#eef8f9}
+.case.done{opacity:.6}
+.case .ci{flex:1 1 220px;min-width:0}
+.case .ci b{display:block;font-size:14px}
+.case .ci span{font-size:12px;color:var(--mut)}
+.case .acts{display:flex;flex-wrap:wrap;gap:5px}
+.badge{display:inline-block;font-size:10.5px;font-weight:700;border-radius:999px;padding:1px 7px;margin-left:4px;vertical-align:1px}
+.badge.p{background:#fff3e0;color:var(--warn)}.badge.c{background:#e3f4ea;color:var(--ok)}
+.bar .btn{flex:1 1 auto}
+@media(max-width:700px){.bar .btn{font-size:13.5px;padding:12px 10px}}
 #res{position:fixed;inset:0;z-index:50;background:rgba(15,39,66,.45);display:flex;align-items:flex-end;justify-content:center}
 #res .rbox{background:#fff;border-radius:16px 16px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom));width:100%;max-width:520px}
 #warn{display:none;font-size:13px;color:var(--warn);background:#fff7ed;border:1px solid #fed7aa;border-radius:8px;padding:8px 10px;margin:0 12px 6px;max-width:980px}
@@ -89,6 +109,20 @@ details.card[open]>summary{margin-bottom:10px}
 </header>
 <main>
 
+<!-- 0. MODO Y CASOS GUARDADOS -->
+<section class="card modecard">
+  <div class="modeseg">
+    <input type="radio" name="modo" id="mPre" value="pre"><label for="mPre">① Prellenado<br><span style="font-weight:500;font-size:12px">aún no nace</span></label>
+    <input type="radio" name="modo" id="mFull" value="full"><label for="mFull">② Completar nacimiento<br><span style="font-weight:500;font-size:12px">expediente completo</span></label>
+  </div>
+  <p class="hint" id="modoHint" style="margin:8px 0 0"></p>
+  <p class="hint" id="caseCur" style="margin:4px 0 0;font-weight:600;color:var(--pri2)"></p>
+  <details id="casesBox" style="margin-top:8px"><summary class="hint" style="cursor:pointer;font-weight:700;font-size:13px">Casos prellenados guardados en este dispositivo (<span id="nCases">0</span>)</summary>
+    <div class="cases" id="cases"></div>
+    <label class="chk" style="margin-top:8px;font-size:13px"><input type="checkbox" id="showDone"> Mostrar completados</label>
+  </details>
+</section>
+
 <!-- 1. IDENTIFICACIÓN -->
 <section class="card">
   <h2><span class="n">1</span>Madre y recién nacido</h2>
@@ -99,9 +133,9 @@ details.card[open]>summary{margin-bottom:10px}
     <label class="f c4 req">Edad madre (años)<input data-k="edadM" inputmode="numeric" placeholder="27"></label>
     <div class="c12 rn"><b>PACIENTE&nbsp;→</b><input id="rn" data-k="rn" placeholder="RN Apellido Apellido"><span class="hint" id="rnHint">auto</span></div>
     <label class="f c3 req">No. expediente<input data-k="expediente" inputmode="numeric" placeholder="123456"></label>
-    <label class="f c3 req">Fecha de nacimiento<input type="date" data-k="fechaNac" id="fechaNac"></label>
-    <label class="f c3 req">Hora (24 h)<input type="time" data-k="horaNac" placeholder="22:40"></label>
-    <div class="c3"><div class="hint" style="font-weight:600;margin-bottom:4px">Sexo</div>
+    <label class="f c3 req birth">Fecha de nacimiento<input type="date" data-k="fechaNac" id="fechaNac"></label>
+    <label class="f c3 req birth">Hora (24 h)<input type="time" data-k="horaNac" placeholder="22:40"></label>
+    <div class="c3 birth"><div class="hint" style="font-weight:600;margin-bottom:4px">Sexo</div>
       <div class="seg" data-r="sexo"><input type="radio" name="sexo" id="sxF" value="F"><label for="sxF">Femenino</label><input type="radio" name="sexo" id="sxM" value="M"><label for="sxM">Masculino</label></div></div>
     <label class="f c3 s">Grupo madre<select data-k="grupoM"><option></option><option>O</option><option>A</option><option>B</option><option>AB</option></select></label>
     <label class="f c3 s">Rh madre<select data-k="rhM"><option></option><option value="+">Positivo</option><option value="-">Negativo</option></select></label>
@@ -109,11 +143,12 @@ details.card[open]>summary{margin-bottom:10px}
     <label class="f c2 s">Partos<input data-k="partos" inputmode="numeric" placeholder="P"></label>
     <label class="f c2 s">Cesáreas<input data-k="cesareas" inputmode="numeric" placeholder="C"></label>
     <label class="f c2 s">Abortos<input data-k="abortos" inputmode="numeric" placeholder="A"></label>
+    <label class="f c12">Diagnóstico ginecológico de ingreso (madre)<input data-k="diagGineco" placeholder="Embarazo de 39 SDG en trabajo de parto fase activa"></label>
   </div>
 </section>
 
 <!-- 2. NACIMIENTO -->
-<section class="card">
+<section class="card birth">
   <h2><span class="n">2</span>Nacimiento</h2>
   <div class="grid">
     <div class="c6"><div class="hint" style="font-weight:600;margin-bottom:4px">Vía</div>
@@ -129,12 +164,11 @@ details.card[open]>summary{margin-bottom:10px}
     <label class="f c3 s req">Silverman<input data-k="silverman" value="0" inputmode="numeric"></label>
     <label class="f c3 s req">Capurro (SDG)<input data-k="capurro" inputmode="decimal" placeholder="39.2"></label>
     <label class="f c3 s">FC al nacer<input data-k="fcNacer" value=">100"></label>
-    <label class="f c12">Diagnóstico ginecológico de ingreso (madre)<input data-k="diagGineco" placeholder="Embarazo de 39 SDG en trabajo de parto fase activa"></label>
   </div>
 </section>
 
 <!-- 3. SOMATOMETRÍA -->
-<section class="card">
+<section class="card birth">
   <h2><span class="n">3</span>Somatometría y signos vitales</h2>
   <div class="grid">
     <label class="f c3 s req">Peso (g)<input data-k="peso" inputmode="numeric" placeholder="3250"></label>
@@ -151,7 +185,7 @@ details.card[open]>summary{margin-bottom:10px}
 </section>
 
 <!-- 4. EXPLORACIÓN -->
-<section class="card">
+<section class="card birth">
   <h2><span class="n">4</span>Exploración física (hoja 2) <button class="btn g sm" id="allNormal" type="button" style="margin-left:auto">✓ Todo normal</button></h2>
   <p class="hint" style="margin:-4px 0 8px">Por defecto todo va normal con palomita. Toca un segmento para marcar alteración y escribe solo lo anormal (p. ej. Caput → “SÍ, parietal derecho”).</p>
   <div class="ex" id="exam"></div>
@@ -159,7 +193,7 @@ details.card[open]>summary{margin-bottom:10px}
 </section>
 
 <!-- 5. DIAGNÓSTICO -->
-<section class="card">
+<section class="card birth">
   <h2><span class="n">5</span>Diagnóstico y plan</h2>
   <div class="grid">
     <label class="f c12">Diagnósticos del RN <span class="hint" id="dxHint">(se genera solo con Capurro y peso; puedes editarlo)</span><textarea data-k="dxRN" id="dxRN" rows="2"></textarea></label>
@@ -176,7 +210,7 @@ details.card[open]>summary{margin-bottom:10px}
 </section>
 
 <!-- 6. UCIN -->
-<section class="card ucin">
+<section class="card ucin birth">
   <label class="chk" style="font-weight:700;font-size:15px"><input type="checkbox" id="ucinOn"> ¿Paciente ingresa a Medicina Interna / UCIN?</label>
   <div id="ucinBox" style="display:none">
     <div class="opts">
@@ -201,7 +235,7 @@ details.card[open]>summary{margin-bottom:10px}
 </section>
 
 <!-- 7. ANTECEDENTES (prellenados) -->
-<details class="card">
+<details class="card" id="antCard">
   <summary>Antecedentes y datos del parto (prellenados · revisar)</summary>
   <div class="grid">
     <div class="sub">Madre</div>
@@ -263,6 +297,7 @@ details.card[open]>summary{margin-bottom:10px}
     <label class="f c2 s">Alcoholismo<select data-k="alcoholismo"><option value="NO">No</option><option value="SI">Sí</option></select></label>
     <label class="f c2 s">Toxicomanías<select data-k="toxicomanias"><option value="NO">No</option><option value="SI">Sí</option></select></label>
     <div class="c12 seg" id="hfBox"></div>
+    <div class="c12 birth"><div class="grid">
     <div class="sub">Parto y atención inmediata</div>
     <label class="f c3 s">Duración trabajo de parto<input data-k="duracion" placeholder="8 h"></label>
     <label class="f c3 s">RPM<select data-k="rpm"><option value="NO">No</option><option value="SI">Sí</option></select></label>
@@ -284,6 +319,7 @@ details.card[open]>summary{margin-bottom:10px}
     <label class="f c4">Inmunizaciones RN<input data-k="inmunRN" value="Pendientes (BCG y hepatitis B)"></label>
     <div class="c12 seg" id="nnBox"></div>
     <label class="f c6">Lugar de nacimiento<input data-k="lugarNac" id="lugarNac"></label>
+    </div></div>
     <label class="f c3 s">Fecha del documento<input type="date" data-k="fechaDoc" id="fechaDoc"></label>
     <label class="f c3 s">Hora del documento<input type="time" data-k="horaDoc" id="horaDoc"></label>
   </div>
@@ -310,12 +346,15 @@ details.card[open]>summary{margin-bottom:10px}
   <div class="msg" id="baseMsg"></div>
 </details>
 
-<p class="hint" style="text-align:center">Funciona sin internet. Ningún dato del paciente sale de este dispositivo ni se guarda al cerrar.</p>
+<p class="hint" style="text-align:center">Funciona sin internet. Ningún dato del paciente sale de este dispositivo. Solo se guarda (en este dispositivo) cuando tocas “Guardar”; borra los casos desde la lista cuando ya no los necesites.</p>
 </main>
 
 <div class="bar" style="flex-wrap:wrap"><div id="warn" style="width:100%"></div>
-  <button class="btn g" id="nuevo" type="button">Nuevo</button>
-  <button class="btn p" id="gen" type="button">Generar expediente PDF</button>
+  <button class="btn g" id="nuevo" type="button" style="flex:0 0 auto">Nuevo</button>
+  <button class="btn g preOnly" id="savePre" type="button">Guardar prellenado local</button>
+  <button class="btn p preOnly" id="expPre" type="button">Exportar prellenado para imprimir</button>
+  <button class="btn g fullOnly" id="saveFull" type="button">Guardar avance</button>
+  <button class="btn p fullOnly" id="gen" type="button">Generar expediente PDF</button>
 </div>
 <div id="toast"></div>
 <div id="res" style="display:none">
@@ -325,6 +364,7 @@ details.card[open]>summary{margin-bottom:10px}
     <button class="btn p" id="resShare" type="button" style="width:100%;max-width:none;margin-bottom:8px">Compartir / Guardar en Archivos / Imprimir</button>
     <a class="btn g" id="resOpen" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none;margin-bottom:8px">Abrir PDF</a>
     <a class="btn g" id="resDl" style="display:block;text-align:center;text-decoration:none;margin-bottom:8px">Descargar PDF</a>
+    <button class="btn g" id="resDone" type="button" style="width:100%;margin-bottom:8px;display:none;background:#e3f4ea;color:var(--ok)">✓ Marcar caso como completado</button>
     <button class="btn g" id="resClose" type="button" style="width:100%;background:#fff;border:1px solid var(--line)">Cerrar</button>
   </div>
 </div>
@@ -530,7 +570,8 @@ details.card[open]>summary{margin-bottom:10px}
     const FB = await pdf.embedFont(StandardFonts.HelveticaBold);
     const INK = rgb(0.03, 0.08, 0.35);
     const BLACK = rgb(0, 0, 0);
-    const ucKeys = (d.ucin && d.ucin.on) ? ['hosp', 'cvc', 'umb', 'iot'].filter(k => d.ucin[k]) : [];
+    const PRE = !!opts.pre; // prellenado: sólo datos maternos/perinatales, hojas 1 y 3
+    const ucKeys = (!PRE && d.ucin && d.ucin.on) ? ['hosp', 'cvc', 'umb', 'iot'].filter(k => d.ucin[k]) : [];
     const p5copies = ucKeys.length ? await pdf.copyPages(pdf, ucKeys.map(() => 4)) : [];
     const DY = new Map();
     const pages = pdf.getPages();
@@ -613,14 +654,18 @@ details.card[open]>summary{margin-bottom:10px}
     const p1 = pages[0];
     txt(p1, d.expediente, 462, 665, { w: 100 });
     txt(p1, fDoc, 437, 650, { w: 120 });
-    txt(p1, rn, 182, 626, { size: 8.5, w: 220, bold: true });
-    txt(p1, 'X', sexo === 'F' ? 456 : 508, 618.5, { size: 7 });
+    if (!PRE) {
+      txt(p1, rn, 182, 626, { size: 8.5, w: 220, bold: true });
+      txt(p1, 'X', sexo === 'F' ? 456 : 508, 618.5, { size: 7 });
+    }
     txt(p1, madre, 158, 610, { size: 8.5, w: 270, bold: true });
     txt(p1, d.edadM, 466, 610, { w: 40 });
     txt(p1, d.direccion, 126, 595, { w: 275 });
     txt(p1, d.telefono, 489, 595, { w: 80 });
-    txt(p1, `${fNac}  ${d.horaNac ? d.horaNac + ' hrs' : ''}`, 163, 579, { w: 170 });
-    txt(p1, d.lugarNac, 416, 579, { w: 150 });
+    if (!PRE) {
+      txt(p1, `${fNac}  ${d.horaNac ? d.horaNac + ' hrs' : ''}`, 163, 579, { w: 170 });
+      txt(p1, d.lugarNac, 416, 579, { w: 150 });
+    }
     // heredofamiliares
     const HF = { diabetes: [92, 552], hta: [160, 552], cardio: [237, 552], renal: [327, 552], hepat: [375, 552], neo: [435, 552], tb: [500, 552] };
     const hf = d.hf || {};
@@ -659,6 +704,7 @@ details.card[open]>summary{margin-bottom:10px}
     const farmacos = [yes(d.acFolico) && 'Ácido fólico', yes(d.sulfato) && 'Sulfato ferroso', d.otrosFarmacos].filter(Boolean).join(', ');
     txt(p1, farmacos || 'Negados', 188, 313, { w: 355 });
     // intranatales
+    if (!PRE) {
     dot(p1, d.via === 'cesarea' ? [244, 281] : [160, 281]);
     if (yes(d.rpm)) { dot(p1, [335, 283]); txt(p1, d.rpmHoras ? d.rpmHoras + ' h' : '', 362, 278, { w: 60 }); }
     if (yes(d.prolapso)) dot(p1, [335, 273]);
@@ -690,9 +736,11 @@ details.card[open]>summary{margin-bottom:10px}
     txt(p1, d.pa ? d.pa + ' cm' : '', 348, 104, { w: 58, bold: true });
     txt(p1, d.si ? d.si + ' cm' : '', 416, 104, { w: 52, bold: true });
     txt(p1, d.pie ? d.pie + ' cm' : '', 481, 104, { w: 50, bold: true });
+    } // fin datos de nacimiento hoja 1
 
     // =================== HOJA 2 ===================
     const p2 = pages[1];
+    if (!PRE) {
     const ex = d.ex || {};
     EXAM.forEach(seg => {
       const st = ex[seg.key] || { normal: true };
@@ -710,13 +758,16 @@ details.card[open]>summary{margin-bottom:10px}
     const rf = d.reflejos || {};
     REFLEJOS.forEach(r => dot(p2, rf[r.k] === 'NO' ? r.no : r.si));
     txt(p2, d.enfermera, 306, 133, { w: 230, center: true });
+    }
 
     // =================== HOJA 3 ===================
     const p3 = pages[2];
-    txt(p3, rn, 70, 692, { size: 9, w: 310, bold: true });
-    xbox(p3, sexo === 'F' ? 427 : 490, 695.5);
-    txt(p3, fNac, 115, 680, { size: 8.5, w: 135 });
-    txt(p3, d.horaNac ? d.horaNac + ' hrs' : '', 392, 680, { size: 8.5, w: 150 });
+    if (!PRE) {
+      txt(p3, rn, 70, 692, { size: 9, w: 310, bold: true });
+      xbox(p3, sexo === 'F' ? 427 : 490, 695.5);
+      txt(p3, fNac, 115, 680, { size: 8.5, w: 135 });
+      txt(p3, d.horaNac ? d.horaNac + ' hrs' : '', 392, 680, { size: 8.5, w: 150 });
+    }
     txt(p3, d.edadM ? d.edadM + ' años' : '', 104, 654, { size: 8, w: 42 });
     txt(p3, d.escM, 195, 654, { size: 8, w: 97 }); txt(p3, d.ocupM, 338, 654, { size: 8, w: 112 });
     txt(p3, d.civilM, 498, 654, { size: 8, w: 78 }); txt(p3, d.religionM, 70, 642, { size: 8, w: 97 });
@@ -752,6 +803,7 @@ details.card[open]>summary{margin-bottom:10px}
     fitPara(p3, d.infecciones || 'Negadas', 328, 394, 248, 383, { size: 7.5 });
     fitPara(p3, d.enfEmbarazo || 'Negadas', 360, 369, 216, 358, { size: 7.5 });
     // resumen médico
+    if (!PRE) {
     const ces = d.via === 'cesarea';
     ring(p3, ces ? 178.6 : 151.8, ces ? 206.5 : 176.5, 343.7);
     if (ces) txt(p3, d.indicacion, 303, 345, { size: 7.5, w: 122 });
@@ -780,9 +832,11 @@ details.card[open]>summary{margin-bottom:10px}
     txt(p3, d.adscrito, 390, 108, { size: 7.5, w: 185 });
     txt(p3, d.residente, 374, 94, { size: 7.5, w: 200 });
     txt(p3, d.interno, 362, 78, { size: 7.5, w: 212 });
+    } // fin datos de nacimiento hoja 3
 
     // =================== HOJA 4 (frontal) ===================
     const p4 = pages[3];
+    if (!PRE) {
     txt(p4, fDoc, 383, 688, { size: 9, w: 95 });
     txt(p4, d.expediente, 482, 688, { size: 9, w: 95 });
     txt(p4, rn, 42, 663, { size: 9.5, w: 320, bold: true });
@@ -803,6 +857,7 @@ details.card[open]>summary{margin-bottom:10px}
     txt(p4, d.rhRN || '', 315, 94, { size: 9, w: 255 });
     txt(p4, d.alergias || 'Negados', 42, 66, { size: 9, w: 520 });
 
+    }
     // =================== HOJA 5 (consentimiento general) ===================
     function fill393(p5, dx) {
       txt(p5, fDoc, 408, 685, { size: 8.5, w: 95, color: BLACK });
@@ -819,11 +874,11 @@ details.card[open]>summary{margin-bottom:10px}
       txt(p5, [d.adscrito || d.tratante].filter(Boolean).join(''), 145, 125, { size: 8, w: 190, center: true, color: BLACK });
       txt(p5, madre + ' (madre)', 420, 125, { size: 8, w: 200, center: true, color: BLACK });
     }
-    fill393(pages[4], d.dxRN);
+    if (!PRE) fill393(pages[4], d.dxRN);
 
     // =================== HOJA 6 (hipotermia: sólo encabezado) ===================
     const p6 = pages[5];
-    if (p6) {
+    if (p6 && !PRE) {
       txt(p6, '1', 405, 695, { size: 9 }); txt(p6, '1', 482, 695, { size: 9 });
       txt(p6, d.unidad || 'HGE Dr. José María Rodríguez', 96, 677, { size: 8, w: 240 });
       txt(p6, d.expediente, 395, 677, { size: 8.5, w: 170 });
@@ -834,7 +889,7 @@ details.card[open]>summary{margin-bottom:10px}
 
     // =================== HOJA 7 (cuidados RN) ===================
     const p7 = pages[6];
-    if (p7) {
+    if (p7 && !PRE) {
       txt(p7, rn, 190, 574, { size: 9, w: 120, bold: true, color: BLACK });
       txt(p7, fNac, 357, 574, { size: 8, w: 42, color: BLACK });
       txt(p7, d.horaNac ? d.horaNac + ' hrs' : '', 446, 574, { size: 8.5, w: 60, color: BLACK });
@@ -874,6 +929,7 @@ details.card[open]>summary{margin-bottom:10px}
       fill393(pg, d.ucin.dx || d.dxRN);
     });
 
+    if (PRE) { for (let i = pdf.getPageCount() - 1; i >= 0; i--) if (i !== 0 && i !== 2) pdf.removePage(i); }
     return await pdf.save();
   }
 
@@ -1097,26 +1153,30 @@ $('#gen').addEventListener('click', async () => {
   try {
     if (!baseBytes) await loadBase();
     const out = await E.buildExpediente(PDFLib, baseBytes, d);
-    const name = fileName(d);
-    if (lastUrl) URL.revokeObjectURL(lastUrl);
-    const blob = new Blob([out], { type: 'application/pdf' });
-    lastUrl = URL.createObjectURL(blob);
-    try { lastFile = new File([out], name, { type: 'application/pdf' }); } catch (e) { lastFile = null; }
     const extra = d.ucin.on ? ['hosp','cvc','umb','iot'].filter(k => d.ucin[k]).length : 0;
-    $('#resName').textContent = `${name} · ${5 + 2 + extra} hojas`;
-    $('#resOpen').href = lastUrl;
-    $('#resDl').href = lastUrl; $('#resDl').setAttribute('download', name);
-    lastBlob = blob; lastName = name;
-    const canShare = !!dlCap || !!(lastFile && navigator.canShare && navigator.canShare({ files: [lastFile] }));
-    $('#resShare').style.display = canShare ? '' : 'none';
-    $('#resOpen').style.display = dlCap ? 'none' : ''; $('#resDl').style.display = dlCap ? 'none' : '';
-    $('#resShare').textContent = dlCap ? 'Guardar / Compartir / Imprimir PDF' : 'Compartir / Guardar en Archivos / Imprimir';
-    $('#res').style.display = 'flex';
-    // en computadora: descarga directa automática
-    if (!canShare) { try { $('#resDl').click(); } catch (e) {} }
+    showResult(out, fileName(d), 7 + extra, 'Expediente listo', !!curId);
+    if (curId) saveCase({ quiet: true }); // actualiza el caso guardado con lo último capturado
   } catch (err) { console.error(err); warn('Error al generar el PDF: ' + (err && err.message || err)); }
   btn.disabled = false; btn.textContent = 'Generar expediente PDF';
 });
+function showResult(out, name, nPages, title, offerDone) {
+  if (lastUrl) URL.revokeObjectURL(lastUrl);
+  const blob = new Blob([out], { type: 'application/pdf' });
+  lastUrl = URL.createObjectURL(blob);
+  try { lastFile = new File([out], name, { type: 'application/pdf' }); } catch (e) { lastFile = null; }
+  lastBlob = blob; lastName = name;
+  $('#res .rbox > div').textContent = '✅ ' + title;
+  $('#resName').textContent = `${name} · ${nPages} hojas`;
+  $('#resOpen').href = lastUrl;
+  $('#resDl').href = lastUrl; $('#resDl').setAttribute('download', name);
+  const canShare = !!dlCap || !!(lastFile && navigator.canShare && navigator.canShare({ files: [lastFile] }));
+  $('#resShare').style.display = canShare ? '' : 'none';
+  $('#resOpen').style.display = dlCap ? 'none' : ''; $('#resDl').style.display = dlCap ? 'none' : '';
+  $('#resShare').textContent = dlCap ? 'Guardar / Compartir / Imprimir PDF' : 'Compartir / Guardar en Archivos / Imprimir';
+  $('#resDone').style.display = offerDone ? '' : 'none';
+  $('#res').style.display = 'flex';
+  if (!canShare) { try { $('#resDl').click(); } catch (e) {} } // computadora: descarga directa
+}
 $('#resShare').addEventListener('click', async () => {
   if (dlCap) {
     try { await dlCap.save({ filename: lastName, data: lastBlob }); toast('PDF guardado ✓'); }
@@ -1133,9 +1193,150 @@ $('#nuevo').addEventListener('click', () => {
   location.reload();
 });
 
+// ---------- modos: prellenado / completar nacimiento ----------
+let modo = 'full', curId = null;
+function setMode(m) {
+  modo = m === 'pre' ? 'pre' : 'full';
+  document.body.classList.toggle('pre', modo === 'pre');
+  $(modo === 'pre' ? '#mPre' : '#mFull').checked = true;
+  $('#modoHint').textContent = modo === 'pre'
+    ? 'Captura solo datos maternos y perinatales. Guárdalo en el dispositivo o exporta las hojas 1 y 3 prellenadas para imprimir.'
+    : 'Expediente completo: nacimiento, somatometría, exploración, diagnóstico y consentimientos.';
+  if (modo === 'pre') $('#antCard').open = true;
+  LS.set('expRN.modo', modo);
+  forceGen = false; warn('');
+}
+$$('input[name=modo]').forEach(r => r.addEventListener('change', () => setMode(r.value)));
+
+// ---------- casos guardados (localStorage, sólo en este dispositivo) ----------
+const CK = 'expRN.casos';
+function getCases() { try { return JSON.parse(LS.get(CK) || '[]') || []; } catch (e) { return []; } }
+function putCases(a) { try { localStorage.setItem(CK, JSON.stringify(a)); return true; } catch (e) { warn('No se pudo guardar en este dispositivo (almacenamiento lleno o bloqueado).'); return false; } }
+function fmtDT(ts) { const d = new Date(ts); return `${pad(d.getDate())}/${pad(d.getMonth()+1)}/${d.getFullYear()} ${pad(d.getHours())}:${pad(d.getMinutes())}`; }
+function snapshot() {
+  const s = { k: {}, r: {}, m: {}, ex: JSON.parse(JSON.stringify(exState)), refl: Object.assign({}, refl),
+    uc: { on: $('#ucinOn').checked, all: $('#ucAll').checked, checks: {}, serv: $('#ucServ').value, cama: $('#ucCama').value, cvc: $('#ucCvc').value, umb: $('#ucUmb').value, dx: $('#ucDx').value, t1: $('#ucT1').value, t2: $('#ucT2').value, txt: JSON.parse(JSON.stringify(ucTxt)), edited: JSON.parse(JSON.stringify(ucEdited)) },
+    f: { rnManual, dxManual, indManual } };
+  $$('[data-k]').forEach(i => { if (!('save' in i.dataset)) s.k[i.dataset.k] = i.value; });
+  ['sexo', 'via', 'liquido', 'reanimacion', 'estado', 'pronostico'].forEach(n => s.r[n] = radioVal(n));
+  $$('[data-m]').forEach(c => s.m[c.id] = c.checked);
+  $$('.uc').forEach(c => s.uc.checks[c.dataset.u] = c.checked);
+  return s;
+}
+function restore(s) {
+  $$('[data-k]').forEach(i => { if (!('save' in i.dataset) && s.k[i.dataset.k] !== undefined) i.value = s.k[i.dataset.k]; });
+  Object.keys(s.r || {}).forEach(n => { $$(`input[name=${n}]`).forEach(r => r.checked = (r.value === s.r[n])); });
+  Object.keys(s.m || {}).forEach(id => { const c = document.getElementById(id); if (c) c.checked = !!s.m[id]; });
+  Object.keys(exState).forEach(k => delete exState[k]); Object.assign(exState, s.ex || {});
+  Object.keys(refl).forEach(k => delete refl[k]); Object.assign(refl, s.refl || {});
+  const u = s.uc || {};
+  $('#ucinOn').checked = !!u.on; $('#ucinBox').style.display = u.on ? '' : 'none'; $('#ucAll').checked = !!u.all;
+  $$('.uc').forEach(c => { if (u.checks && c.dataset.u in u.checks) c.checked = !!u.checks[c.dataset.u]; });
+  if (u.serv) $('#ucServ').value = u.serv; if (u.cvc) $('#ucCvc').value = u.cvc; if (u.umb) $('#ucUmb').value = u.umb;
+  $('#ucCama').value = u.cama || ''; $('#ucDx').value = u.dx || ''; $('#ucT1').value = u.t1 || ''; $('#ucT2').value = u.t2 || '';
+  Object.keys(ucTxt).forEach(k => delete ucTxt[k]); Object.assign(ucTxt, u.txt || {});
+  Object.keys(ucEdited).forEach(k => delete ucEdited[k]); Object.assign(ucEdited, u.edited || {});
+  const f = s.f || {}; rnManual = !!f.rnManual; dxManual = !!f.dxManual; indManual = !!f.indManual;
+  $('#rnHint').textContent = rnManual ? 'editado' : 'auto';
+  if (!rnManual) $('#rn').value = E.rnDe($('#madre').value);
+  syncCond(); renderExam(); renderRefl(); renderUcTxt();
+}
+function caseLabel(c) { return `${c.madre || 'Sin nombre'}${c.rn ? ' · ' + c.rn : ''}`; }
+function showCur() {
+  const c = getCases().find(x => x.id === curId);
+  $('#caseCur').textContent = c ? `Caso abierto: ${caseLabel(c)} · guardado ${fmtDT(c.actualizado)}` : '';
+}
+function saveCase(opt) {
+  opt = opt || {};
+  const madre = $('#madre').value.trim();
+  if (madre.split(/\s+/).filter(Boolean).length < 2) { warn('Escribe el nombre completo de la madre para poder guardar el caso.'); $('#madre').focus(); return false; }
+  const a = getCases(); const now = Date.now();
+  let c = curId && a.find(x => x.id === curId);
+  if (!c) { c = { id: 'c' + now.toString(36) + Math.random().toString(36).slice(2, 6), creado: now, estado: 'prellenado' }; a.push(c); curId = c.id; }
+  c.madre = madre; c.rn = $('#rn').value.trim() || E.rnDe(madre); c.expediente = $('[data-k=expediente]').value.trim();
+  c.actualizado = now; c.modo = modo; c.snap = snapshot();
+  if (opt.estado) c.estado = opt.estado;
+  if (!putCases(a)) return false;
+  renderCases(); showCur(); warn('');
+  if (!opt.quiet) toast('Guardado en este dispositivo ✓');
+  return true;
+}
+function openCase(id, m) {
+  const c = getCases().find(x => x.id === id); if (!c) return;
+  curId = id; restore(c.snap || {});
+  if (m === 'full' && c.estado !== 'completo' && !(c.snap && c.snap.k && c.snap.k.horaNac)) {
+    // primera vez que se completa: nacimiento y documento con fecha/hora de ahora
+    $('#fechaNac').value = todayIso(); $('#fechaDoc').value = todayIso(); $('#horaDoc').value = nowHM();
+  }
+  setMode(m); renderCases(); showCur();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  toast(m === 'full' ? 'Caso cargado: completa los datos del nacimiento' : 'Prellenado cargado');
+}
+function setEstado(id, estado) {
+  const a = getCases(); const c = a.find(x => x.id === id); if (!c) return;
+  c.estado = estado; c.actualizado = Date.now(); putCases(a); renderCases(); showCur();
+}
+const delArmed = {};
+function delCase(id, btn) {
+  if (!delArmed[id]) { delArmed[id] = true; btn.textContent = '¿Seguro? toca otra vez'; setTimeout(() => { delArmed[id] = false; btn.textContent = 'Eliminar'; }, 3000); return; }
+  putCases(getCases().filter(x => x.id !== id));
+  if (curId === id) curId = null;
+  renderCases(); showCur(); toast('Caso eliminado');
+}
+function renderCases() {
+  const all = getCases().sort((a, b) => b.actualizado - a.actualizado);
+  const showDone = $('#showDone').checked;
+  const list = all.filter(c => showDone || c.estado !== 'completo');
+  $('#nCases').textContent = all.filter(c => c.estado !== 'completo').length + (all.some(c => c.estado === 'completo') ? ` + ${all.filter(c => c.estado === 'completo').length} completados` : '');
+  const box = $('#cases'); box.innerHTML = '';
+  if (!list.length) { box.innerHTML = '<div class="hint">No hay casos guardados. Captura los datos en modo Prellenado y toca “Guardar prellenado local”.</div>'; return; }
+  list.forEach(c => {
+    const el = document.createElement('div');
+    el.className = 'case' + (c.id === curId ? ' cur' : '') + (c.estado === 'completo' ? ' done' : '');
+    const ci = document.createElement('div'); ci.className = 'ci';
+    const b = document.createElement('b'); b.textContent = c.madre || 'Sin nombre';
+    const badge = document.createElement('span'); badge.className = 'badge ' + (c.estado === 'completo' ? 'c' : 'p'); badge.textContent = c.estado === 'completo' ? 'Completado' : 'Pendiente';
+    b.appendChild(badge);
+    const sp = document.createElement('span'); sp.textContent = `${c.rn || ''}${c.expediente ? ' · Exp. ' + c.expediente : ''} · guardado ${fmtDT(c.actualizado)}`;
+    ci.append(b, sp);
+    const acts = document.createElement('div'); acts.className = 'acts';
+    const mk = (t, cls, fn) => { const x = document.createElement('button'); x.type = 'button'; x.className = 'btn sm ' + cls; x.textContent = t; x.onclick = () => fn(x); acts.appendChild(x); };
+    mk('Completar nacimiento', 'p', () => openCase(c.id, 'full'));
+    mk('Abrir prellenado', 'g', () => openCase(c.id, 'pre'));
+    if (c.estado === 'completo') mk('Reabrir', 'g', () => setEstado(c.id, 'prellenado'));
+    else mk('✓ Completado', 'g', () => { setEstado(c.id, 'completo'); toast('Marcado como completado'); });
+    mk('Eliminar', 'g', x => delCase(c.id, x));
+    el.append(ci, acts); box.appendChild(el);
+  });
+}
+$('#showDone').addEventListener('change', renderCases);
+$('#savePre').addEventListener('click', () => saveCase());
+$('#saveFull').addEventListener('click', () => saveCase());
+$('#resDone').addEventListener('click', () => {
+  if (!curId) return;
+  saveCase({ quiet: true, estado: 'completo' });
+  $('#resDone').style.display = 'none'; toast('Caso marcado como completado ✓');
+});
+$('#expPre').addEventListener('click', async () => {
+  const d = collect();
+  if ((d.madre || '').split(/\s+/).filter(Boolean).length < 2) { warn('Escribe el nombre completo de la madre.'); $('#madre').focus(); return; }
+  if (!d.fechaDoc) d.fechaDoc = todayIso(); if (!d.horaDoc) d.horaDoc = nowHM();
+  const btn = $('#expPre'); btn.disabled = true; const t0 = btn.textContent; btn.textContent = 'Generando…';
+  try {
+    if (!baseBytes) await loadBase();
+    const out = await E.buildExpediente(PDFLib, baseBytes, d, { pre: true });
+    const ap = (d.rn || E.rnDe(d.madre)).replace(/^RN\s+/i, '').trim().replace(/\s+/g, '_').replace(/[^\p{L}\p{N}_-]/gu, '') || 'SinNombre';
+    showResult(out, `Prellenado_RN_${ap}_${d.fechaDoc.split('-').reverse().join('-')}.pdf`, 2, 'Prellenado listo (hojas 1 y 3)', false);
+    if (curId) saveCase({ quiet: true });
+  } catch (err) { console.error(err); warn('Error al generar el PDF: ' + (err && err.message || err)); }
+  btn.disabled = false; btn.textContent = t0;
+});
+
 // ---------- inicio ----------
 $('#fechaNac').value = todayIso(); $('#fechaDoc').value = todayIso(); $('#horaDoc').value = nowHM();
 renderExam(); renderRefl(); syncCond(); loadBase();
+setMode(LS.get('expRN.modo') || 'full'); renderCases();
+if (getCases().some(c => c.estado !== 'completo')) $('#casesBox').open = true;
 setTimeout(() => $('#madre').focus(), 50);
 })();
 </script>

@@ -100,11 +100,62 @@ body.pre .fullOnly{display:none!important}
 #res{position:fixed;inset:0;z-index:50;background:rgba(15,39,66,.45);display:flex;align-items:flex-end;justify-content:center}
 #res .rbox{background:#fff;border-radius:16px 16px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom));width:100%;max-width:520px}
 #warn{display:none;font-size:13px;color:var(--warn);background:#fff7ed;border:1px solid #fed7aa;border-radius:8px;padding:8px 10px;margin:0 12px 6px;max-width:980px}
+
+/* ===== Estilo premium ===== */
+:root{--ink:#0d1b2e;--mut:#64748b;--line:#e3e8ef;--bg:#eef1f5;--card:#fff;--pri:#0b7a83;--pri2:#075e66;--pri-soft:#e6f4f5;--gold:#c9a45c;--ok:#15803d;--warn:#b45309;--bad:#b91c1c;--shadow:0 1px 2px rgba(13,27,46,.06),0 8px 24px -12px rgba(13,27,46,.18)}
+html,body{background:radial-gradient(1200px 500px at 50% -200px,#dfe9f0 0,transparent 70%),var(--bg);font:15px/1.4 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased;letter-spacing:-.005em}
+header{background:linear-gradient(135deg,#0d1b2e 0%,#12324a 60%,#0b5d66 100%);padding:12px 18px;box-shadow:0 6px 20px -10px rgba(13,27,46,.6)}
+header h1{font-size:17px;font-weight:700;display:flex;align-items:center;gap:10px;letter-spacing:-.01em}
+header .logo{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,#14a3ad,#0b7a83);display:inline-grid;place-items:center;font-size:12px;font-weight:800;letter-spacing:.02em;box-shadow:inset 0 0 0 1px rgba(255,255,255,.25)}
+header .st{font-weight:500;opacity:.7}
+.pill{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);padding:3px 10px;font-weight:600;backdrop-filter:blur(4px)}
+main{max-width:1000px;padding:16px 14px 130px}
+.card{border:0;border-radius:18px;padding:16px 18px;margin:0 0 14px;box-shadow:var(--shadow)}
+.card>h2,details.card>summary{font-size:12.5px;letter-spacing:.07em;color:var(--pri2);font-weight:800;margin-bottom:12px}
+.card>h2 .n{width:24px;height:24px;font-size:12px;background:linear-gradient(135deg,#14a3ad,#0b7a83);box-shadow:0 2px 6px -2px rgba(11,122,131,.6)}
+.grid{gap:10px 12px}
+label.f{font-size:11.5px;color:#4b5b70;font-weight:650;letter-spacing:.01em;gap:5px}
+input,select,textarea{border:1px solid #d6dde6;border-radius:11px;padding:10px 11px;background:#fbfcfd;transition:border-color .15s,box-shadow .15s,background .15s;font-size:15px}
+input:focus,select:focus,textarea:focus{outline:0;border-color:var(--pri);background:#fff;box-shadow:0 0 0 4px rgba(11,122,131,.14)}
+select{-webkit-appearance:none;appearance:none;background-image:linear-gradient(45deg,transparent 50%,#64748b 50%),linear-gradient(135deg,#64748b 50%,transparent 50%);background-position:calc(100% - 16px) 52%,calc(100% - 11px) 52%;background-size:5px 5px;background-repeat:no-repeat;padding-right:28px}
+.req input:placeholder-shown{background:#fffaf0;border-color:#f3d19c}
+.big{font-size:18px;font-weight:650}
+.rn{background:linear-gradient(90deg,var(--pri-soft),#f3fafa);border:1px solid #bfe3e6;border-radius:12px;padding:8px 12px}
+.rn b{letter-spacing:.06em}
+.rn input{font-size:17px;color:var(--pri2)}
+.seg{gap:6px}
+.seg label{border:1px solid #d6dde6;padding:8px 14px;font-size:13.5px;font-weight:600;background:#fff;transition:all .15s}
+.seg input:checked+label{background:linear-gradient(135deg,#0f8f99,#0b7a83);border-color:transparent;box-shadow:0 4px 10px -4px rgba(11,122,131,.7)}
+.ex{border:1px solid var(--line);border-radius:14px}
+.exr{padding:10px 12px}
+.exr .t{font-size:14.5px}
+.tog{padding:7px 14px;min-width:124px}
+.tog.on{background:#e8f6ee;color:var(--ok);box-shadow:inset 0 0 0 1px #c6ead4}
+.tog.off{background:#fdeeee;color:var(--bad);box-shadow:inset 0 0 0 1px #f6c9c9}
+.refl button{padding:7px 12px}
+.ucin{background:linear-gradient(180deg,#fffaf2,#fff);box-shadow:var(--shadow),inset 0 0 0 1.5px #f1d9b0;border:0}
+.ucin .opts label{border-radius:12px}
+.modecard{border:0;box-shadow:var(--shadow),inset 0 0 0 1.5px rgba(11,122,131,.35)}
+.modeseg{gap:8px}
+.modeseg label{border-radius:14px;padding:12px 8px;border:1px solid #d6dde6;transition:all .15s}
+.modeseg input:checked+label{background:linear-gradient(135deg,#0f8f99,#0b7a83);border-color:transparent;box-shadow:0 8px 18px -10px rgba(11,122,131,.9)}
+.case{border-radius:14px;padding:10px 12px;background:#fff}
+.case.cur{background:var(--pri-soft);border-color:#9fd3d8}
+.bar{background:rgba(255,255,255,.82);backdrop-filter:saturate(1.6) blur(14px);-webkit-backdrop-filter:saturate(1.6) blur(14px);border-top:1px solid rgba(13,27,46,.08);padding:10px 14px calc(10px + env(safe-area-inset-bottom))}
+.btn{border-radius:13px;padding:14px 18px;font-weight:700;letter-spacing:-.005em;transition:transform .08s,box-shadow .15s}
+.btn:active{transform:scale(.98)}
+.btn.p{background:linear-gradient(135deg,#0f8f99,#0b6f78);box-shadow:0 10px 20px -10px rgba(11,122,131,.9)}
+.btn.g{background:#eef2f6;color:var(--ink);box-shadow:inset 0 0 0 1px #dfe5ec}
+.btn.sm{border-radius:10px;padding:8px 12px}
+#toast{border-radius:12px;background:rgba(13,27,46,.92);backdrop-filter:blur(6px);box-shadow:0 10px 30px -10px rgba(0,0,0,.4)}
+#res{background:rgba(13,27,46,.5);backdrop-filter:blur(3px)}
+#res .rbox{border-radius:22px 22px 0 0;box-shadow:0 -10px 40px -10px rgba(0,0,0,.3)}
+.sub{font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--pri2);border-bottom:1px solid var(--line);padding-bottom:5px;margin-top:10px}
 </style>
 </head>
 <body>
 <header>
-  <h1>Expediente RN <span class="st">· llenado rápido</span></h1>
+  <h1><span class="logo">RN</span>Expediente RN <span class="st">· llenado rápido</span></h1>
   <span class="pill" id="baseSt">PDF base…</span>
 </header>
 <main>
@@ -120,6 +171,7 @@ body.pre .fullOnly{display:none!important}
   <details id="casesBox" style="margin-top:8px"><summary class="hint" style="cursor:pointer;font-weight:700;font-size:13px">Casos prellenados guardados en este dispositivo (<span id="nCases">0</span>)</summary>
     <div class="cases" id="cases"></div>
     <label class="chk" style="margin-top:8px;font-size:13px"><input type="checkbox" id="showDone"> Mostrar completados</label>
+    <p class="hint" style="margin:6px 0 0">Para capturar otra paciente toca <b>Nuevo caso</b> (abajo a la izquierda). Los casos guardados no se borran.</p>
   </details>
 </section>
 
@@ -197,8 +249,6 @@ body.pre .fullOnly{display:none!important}
   <h2><span class="n">5</span>Diagnóstico y plan</h2>
   <div class="grid">
     <label class="f c12">Diagnósticos del RN <span class="hint" id="dxHint">(se genera solo con Capurro y peso; puedes editarlo)</span><textarea data-k="dxRN" id="dxRN" rows="2"></textarea></label>
-    <div class="c4"><div class="hint" style="font-weight:600;margin-bottom:4px">Estado de salud</div>
-      <div class="seg"><input type="radio" name="estado" id="e1" value="Estable" checked><label for="e1">Estable</label><input type="radio" name="estado" id="e2" value="Delicado"><label for="e2">Delicado</label><input type="radio" name="estado" id="e3" value="Grave"><label for="e3">Grave</label></div></div>
     <div class="c4"><div class="hint" style="font-weight:600;margin-bottom:4px">Pronóstico</div>
       <div class="seg"><input type="radio" name="pronostico" id="p1" value="Bueno" checked><label for="p1">Bueno</label><input type="radio" name="pronostico" id="p2" value="Malo"><label for="p2">Malo</label><input type="radio" name="pronostico" id="p3" value="Reservado"><label for="p3">Reservado</label></div></div>
     <label class="f c4">Se envía a<input data-k="envio" id="envio" value="Alojamiento conjunto"></label>
@@ -316,9 +366,9 @@ body.pre .fullOnly{display:none!important}
     <label class="f c2 s">Cloranfenicol<select data-k="cloranf"><option value="SI">Sí</option><option value="NO">No</option></select></label>
     <label class="f c2 s">Vitamina A<select data-k="vitA"><option value="NO">No</option><option value="SI">Sí</option></select></label>
     <label class="f c2 s">Tamiz<select data-k="tamiz"><option value="NO">No</option><option value="SI">Sí</option></select></label>
-    <label class="f c4">Inmunizaciones RN<input data-k="inmunRN" value="Pendientes (BCG y hepatitis B)"></label>
+    <label class="f c4">Inmunizaciones RN<input data-k="inmunRN" placeholder="(vacío = no se escribe)"></label>
     <div class="c12 seg" id="nnBox"></div>
-    <label class="f c6">Lugar de nacimiento<input data-k="lugarNac" id="lugarNac"></label>
+    <label class="f c6">Lugar de nacimiento<input data-k="lugarNac" id="lugarNac" value="Ecatepec"></label>
     </div></div>
     <label class="f c3 s">Fecha del documento<input type="date" data-k="fechaDoc" id="fechaDoc"></label>
     <label class="f c3 s">Hora del documento<input type="time" data-k="horaDoc" id="horaDoc"></label>
@@ -350,7 +400,7 @@ body.pre .fullOnly{display:none!important}
 </main>
 
 <div class="bar" style="flex-wrap:wrap"><div id="warn" style="width:100%"></div>
-  <button class="btn g" id="nuevo" type="button" style="flex:0 0 auto">Nuevo</button>
+  <button class="btn g" id="nuevo" type="button" style="flex:0 0 auto">Nuevo caso</button>
   <button class="btn g preOnly" id="savePre" type="button">Guardar prellenado local</button>
   <button class="btn p preOnly" id="expPre" type="button">Exportar prellenado para imprimir</button>
   <button class="btn g fullOnly" id="saveFull" type="button">Guardar avance</button>
@@ -420,6 +470,39 @@ body.pre .fullOnly{display:none!important}
     return `${Math.floor(h / 24)} días`;
   }
 
+  // Fenton 2025 (peso), valores aproximados de las curvas impresas, por día de gestación 157-350 (22+3 a 50 SDG).
+  // Fuente: growthcleanr 3.0.1, fenton2025_ms_lookup_smoothed (Fenton TR et al. Paediatr Perinat Epidemiol 2025;39:543-555).
+  const FENTON = {"M":[[498.6,0.13365,0.07185],[511.5,0.13462,0.0739],[524.6,0.13557,0.07591],[537.9,0.1365,0.07789],[551.3,0.13742,0.07982],[565.0,0.13831,0.0817],[578.9,0.13918,0.08355],[592.9,0.14003,0.08536],[607.1,0.14087,0.08713],[621.6,0.14168,0.08886],[636.1,0.14248,0.09055],[650.9,0.14326,0.0922],[665.8,0.14402,0.09381],[681.0,0.14476,0.09538],[696.2,0.14548,0.09692],[711.7,0.14618,0.09842],[727.3,0.14687,0.09988],[743.1,0.14754,0.1013],[759.0,0.14819,0.10269],[775.1,0.14882,0.10404],[791.4,0.14944,0.10536],[807.8,0.15003,0.10664],[824.4,0.15061,0.10789],[841.1,0.15118,0.1091],[858.0,0.15173,0.11028],[875.0,0.15226,0.11142],[892.2,0.15277,0.11253],[909.5,0.15327,0.11361],[927.0,0.15376,0.11466],[944.7,0.15422,0.11567],[962.5,0.15467,0.11665],[980.5,0.15511,0.1176],[998.7,0.15553,0.11852],[1017.1,0.15593,0.11941],[1035.6,0.15632,0.12027],[1054.4,0.15669,0.12109],[1073.4,0.15705,0.12189],[1092.5,0.1574,0.12266],[1111.9,0.15773,0.1234],[1131.5,0.15804,0.12411],[1151.3,0.15834,0.12479],[1171.3,0.15863,0.12545],[1191.5,0.1589,0.12607],[1212.0,0.15916,0.12668],[1232.7,0.15941,0.12725],[1253.6,0.15964,0.12779],[1274.8,0.15986,0.12832],[1296.2,0.16007,0.12881],[1317.8,0.16026,0.12928],[1339.7,0.16044,0.12973],[1361.9,0.16061,0.13015],[1384.3,0.16076,0.13054],[1407.0,0.16091,0.13091],[1430.0,0.16104,0.13126],[1453.4,0.16115,0.13159],[1477.2,0.16126,0.13189],[1501.5,0.16136,0.13217],[1526.2,0.16144,0.13243],[1551.4,0.16151,0.13267],[1577.0,0.16157,0.13288],[1603.0,0.16162,0.13308],[1629.4,0.16166,0.13325],[1656.1,0.16169,0.13341],[1683.1,0.1617,0.13354],[1710.5,0.16171,0.13365],[1738.1,0.1617,0.13375],[1766.1,0.16169,0.13383],[1794.2,0.16167,0.13389],[1822.7,0.16163,0.13393],[1851.3,0.16159,0.13395],[1880.1,0.16154,0.13395],[1909.2,0.16147,0.13394],[1938.3,0.1614,0.13392],[1967.7,0.16132,0.13387],[1997.1,0.16123,0.13381],[2026.7,0.16113,0.13374],[2056.3,0.16102,0.13365],[2086.0,0.1609,0.13354],[2115.7,0.16078,0.13342],[2145.5,0.16065,0.13329],[2175.2,0.16051,0.13314],[2205.0,0.16036,0.13298],[2234.9,0.1602,0.13281],[2265.2,0.16004,0.13263],[2295.7,0.15987,0.13243],[2326.6,0.15969,0.13222],[2357.8,0.1595,0.132],[2389.2,0.15931,0.13177],[2420.8,0.15911,0.13153],[2452.6,0.15891,0.13127],[2484.7,0.1587,0.13101],[2516.9,0.15848,0.13074],[2549.3,0.15825,0.13046],[2581.8,0.15802,0.13017],[2614.5,0.15779,0.12987],[2647.2,0.15754,0.12956],[2680.1,0.15729,0.12925],[2712.9,0.15704,0.12893],[2745.9,0.15678,0.1286],[2778.8,0.15652,0.12826],[2811.7,0.15625,0.12792],[2844.7,0.15598,0.12757],[2877.6,0.1557,0.12722],[2910.4,0.15542,0.12686],[2943.1,0.15513,0.1265],[2975.8,0.15484,0.12613],[3008.3,0.15455,0.12576],[3040.7,0.15425,0.12539],[3072.9,0.15395,0.12501],[3105.0,0.15364,0.12463],[3137.0,0.15333,0.12424],[3168.9,0.15302,0.12386],[3200.8,0.15271,0.12347],[3232.8,0.15239,0.12308],[3264.7,0.15207,0.12269],[3296.6,0.15175,0.1223],[3328.4,0.15142,0.12191],[3360.3,0.15109,0.12151],[3392.2,0.15076,0.12112],[3424.0,0.15043,0.12073],[3455.8,0.1501,0.12034],[3487.7,0.14976,0.11996],[3519.5,0.14943,0.11957],[3551.2,0.14909,0.11918],[3583.0,0.14875,0.1188],[3614.8,0.14841,0.11842],[3646.6,0.14807,0.11805],[3678.3,0.14773,0.11768],[3710.0,0.14738,0.11731],[3741.7,0.14704,0.11694],[3773.4,0.1467,0.11658],[3805.1,0.14636,0.11623],[3836.8,0.14601,0.11588],[3868.5,0.14567,0.11554],[3900.1,0.14533,0.1152],[3931.8,0.14499,0.11487],[3963.4,0.14464,0.11455],[3995.0,0.1443,0.11424],[4026.5,0.14397,0.11393],[4058.0,0.14363,0.11363],[4089.3,0.14329,0.11334],[4120.6,0.14295,0.11305],[4151.7,0.14262,0.11278],[4182.9,0.14229,0.11252],[4213.9,0.14196,0.11226],[4244.9,0.14163,0.11202],[4275.9,0.14131,0.11178],[4306.9,0.14098,0.11156],[4337.9,0.14066,0.11135],[4368.8,0.14035,0.11115],[4399.8,0.14003,0.11096],[4430.9,0.13972,0.11079],[4461.9,0.13941,0.11063],[4493.1,0.13911,0.11048],[4524.2,0.1388,0.11034],[4555.5,0.1385,0.11022],[4586.9,0.13821,0.11011],[4618.3,0.13792,0.11002],[4649.9,0.13763,0.10994],[4681.6,0.13735,0.10988],[4713.4,0.13708,0.10983],[4745.4,0.1368,0.1098],[4777.5,0.13653,0.10979],[4809.8,0.13627,0.10979],[4842.3,0.13601,0.10981],[4875.0,0.13576,0.10985],[4907.8,0.13551,0.1099],[4940.8,0.13527,0.10998],[4973.9,0.13503,0.11007],[5007.0,0.1348,0.11018],[5040.3,0.13458,0.11031],[5073.7,0.13436,0.11046],[5107.2,0.13415,0.11063],[5140.8,0.13394,0.11082],[5174.5,0.13374,0.11103],[5208.3,0.13355,0.11127],[5242.2,0.13336,0.11152],[5276.3,0.13319,0.1118],[5310.4,0.13301,0.1121],[5344.6,0.13285,0.11242],[5379.0,0.1327,0.11276],[5413.4,0.13255,0.11313],[5448.0,0.13241,0.11352],[5482.6,0.13227,0.11394],[5517.4,0.13215,0.11438],[5552.2,0.13203,0.11484],[5587.2,0.13192,0.11533],[5622.2,0.13183,0.11585],[5657.4,0.13174,0.11639],[5692.6,0.13165,0.11696],[5728.0,0.13158,0.11756],[5763.4,0.13152,0.11818],[5799.0,0.13147,0.11883],[5834.6,0.13142,0.1195]],"F":[[485.1,0.08617,0.14451],[495.0,0.08743,0.14427],[505.2,0.08868,0.14402],[515.7,0.08992,0.14377],[526.5,0.09115,0.14353],[537.6,0.09237,0.14329],[548.9,0.09358,0.14305],[560.5,0.09478,0.1428],[572.4,0.09596,0.14256],[584.6,0.09714,0.14233],[597.0,0.09831,0.14209],[609.6,0.09947,0.14185],[622.5,0.10061,0.14161],[635.6,0.10175,0.14138],[649.0,0.10287,0.14114],[662.6,0.10399,0.14091],[676.4,0.10509,0.14068],[690.5,0.10619,0.14045],[704.7,0.10727,0.14022],[719.2,0.10835,0.13998],[733.9,0.10941,0.13976],[748.7,0.11047,0.13953],[763.8,0.11151,0.1393],[779.0,0.11254,0.13908],[794.4,0.11356,0.13885],[810.0,0.11458,0.13863],[825.9,0.11558,0.1384],[842.1,0.11657,0.13818],[858.6,0.11755,0.13796],[875.6,0.11852,0.13774],[892.8,0.11948,0.13752],[910.4,0.12043,0.1373],[928.3,0.12137,0.13709],[946.5,0.1223,0.13687],[965.0,0.12322,0.13665],[983.8,0.12413,0.13644],[1002.9,0.12503,0.13623],[1022.3,0.12591,0.13601],[1042.0,0.12679,0.1358],[1061.9,0.12766,0.13559],[1082.1,0.12852,0.13538],[1102.6,0.12936,0.13517],[1123.3,0.1302,0.13496],[1144.2,0.13103,0.13476],[1165.4,0.13184,0.13455],[1186.8,0.13265,0.13434],[1208.4,0.13344,0.13414],[1230.2,0.13423,0.13394],[1252.2,0.135,0.13374],[1274.4,0.13576,0.13353],[1296.8,0.13652,0.13333],[1319.4,0.13726,0.13314],[1342.1,0.138,0.13294],[1365.0,0.13872,0.13274],[1388.2,0.13943,0.13254],[1411.9,0.14013,0.13235],[1436.1,0.14082,0.13215],[1460.7,0.1415,0.13196],[1485.7,0.14218,0.13177],[1511.1,0.14284,0.13157],[1536.8,0.14349,0.13138],[1563.0,0.14413,0.13119],[1589.4,0.14476,0.13101],[1616.2,0.14538,0.13082],[1643.3,0.14599,0.13063],[1670.7,0.14658,0.13044],[1698.3,0.14717,0.13026],[1726.1,0.14775,0.13007],[1754.2,0.14832,0.12989],[1782.5,0.14887,0.12971],[1810.9,0.14942,0.12953],[1839.6,0.14996,0.12935],[1868.3,0.15048,0.12917],[1897.2,0.151,0.12899],[1926.1,0.15151,0.12881],[1955.2,0.152,0.12863],[1984.3,0.15249,0.12846],[2013.4,0.15296,0.12829],[2042.6,0.15343,0.12811],[2071.8,0.15388,0.12794],[2100.9,0.15432,0.12777],[2130.0,0.15476,0.1276],[2159.3,0.15518,0.12743],[2188.9,0.15559,0.12726],[2218.8,0.15599,0.12709],[2249.1,0.15638,0.12692],[2279.6,0.15677,0.12676],[2310.4,0.15714,0.12659],[2341.4,0.1575,0.12643],[2372.6,0.15785,0.12626],[2403.9,0.15819,0.1261],[2435.5,0.15852,0.12594],[2467.1,0.15884,0.12578],[2498.9,0.15915,0.12562],[2530.7,0.15945,0.12546],[2562.6,0.15973,0.1253],[2594.5,0.16001,0.12515],[2626.4,0.16028,0.12499],[2658.3,0.16054,0.12484],[2690.1,0.16079,0.12468],[2721.8,0.16102,0.12453],[2753.5,0.16125,0.12438],[2785.0,0.16146,0.12423],[2816.4,0.16167,0.12408],[2847.6,0.16187,0.12393],[2878.6,0.16205,0.12378],[2909.3,0.16223,0.12363],[2939.8,0.16239,0.12349],[2970.1,0.16254,0.12334],[3000.0,0.16269,0.1232],[3029.7,0.16282,0.12305],[3059.3,0.16295,0.12291],[3088.9,0.16306,0.12277],[3118.3,0.16316,0.12263],[3147.6,0.16325,0.12249],[3176.9,0.16333,0.12235],[3206.1,0.16341,0.12221],[3235.1,0.16347,0.12208],[3264.1,0.16352,0.12194],[3293.0,0.16356,0.12181],[3321.8,0.16359,0.12167],[3350.5,0.16361,0.12154],[3379.2,0.16362,0.12141],[3407.8,0.16362,0.12128],[3436.2,0.16361,0.12115],[3464.6,0.16358,0.12102],[3493.0,0.16355,0.12089],[3521.2,0.16351,0.12076],[3549.4,0.16346,0.12064],[3577.5,0.16339,0.12051],[3605.6,0.16332,0.12039],[3633.5,0.16324,0.12026],[3661.5,0.16314,0.12014],[3689.3,0.16304,0.12002],[3717.1,0.16292,0.1199],[3744.8,0.1628,0.11978],[3772.4,0.16266,0.11966],[3800.0,0.16252,0.11954],[3827.4,0.16236,0.11943],[3854.7,0.1622,0.11931],[3881.7,0.16202,0.1192],[3908.6,0.16183,0.11908],[3935.3,0.16164,0.11897],[3961.9,0.16143,0.11886],[3988.4,0.16121,0.11875],[4014.7,0.16098,0.11864],[4041.0,0.16074,0.11853],[4067.2,0.16049,0.11842],[4093.3,0.16023,0.11831],[4119.4,0.15996,0.11821],[4145.5,0.15968,0.1181],[4171.5,0.15939,0.118],[4197.6,0.15909,0.11789],[4223.7,0.15878,0.11779],[4249.8,0.15846,0.11769],[4276.0,0.15813,0.11759],[4302.3,0.15779,0.11749],[4328.7,0.15743,0.11739],[4355.2,0.15707,0.11729],[4381.8,0.1567,0.1172],[4408.5,0.15632,0.1171],[4435.4,0.15592,0.11701],[4462.5,0.15552,0.11691],[4489.8,0.1551,0.11682],[4517.3,0.15468,0.11673],[4545.0,0.15424,0.11664],[4572.9,0.1538,0.11655],[4600.9,0.15334,0.11646],[4628.9,0.15288,0.11637],[4657.1,0.1524,0.11628],[4685.4,0.15191,0.1162],[4713.8,0.15141,0.11611],[4742.2,0.15091,0.11603],[4770.8,0.15039,0.11594],[4799.5,0.14986,0.11586],[4828.2,0.14932,0.11578],[4857.1,0.14877,0.1157],[4886.0,0.14822,0.11562],[4915.1,0.14765,0.11554],[4944.2,0.14707,0.11546],[4973.5,0.14648,0.11538],[5002.8,0.14588,0.11531],[5032.2,0.14527,0.11523],[5061.7,0.14464,0.11516],[5091.3,0.14401,0.11509],[5121.0,0.14337,0.11501],[5150.8,0.14272,0.11494],[5180.7,0.14206,0.11487],[5210.6,0.14138,0.1148],[5240.7,0.1407,0.11474],[5270.8,0.14001,0.11467],[5301.1,0.1393,0.1146],[5331.4,0.13859,0.11454],[5361.8,0.13786,0.11447]]};
+  function parseGA(s) { // "39", "39.2" (39 sem 2 días), "39+2", "39 2/7" -> semanas decimales
+    s = String(s || '').trim().replace(',', '.');
+    let m = s.match(/^(\d{2})\s*(?:\+|\s)\s*(\d)(?:\s*\/\s*7)?$/) || s.match(/^(\d{2})\.(\d)$/);
+    if (m && +m[2] <= 6) return +m[1] + (+m[2]) / 7;
+    const v = parseFloat(s); return isFinite(v) ? v : NaN;
+  }
+  function normCdf(z) { // Abramowitz-Stegun
+    const t = 1 / (1 + 0.2316419 * Math.abs(z));
+    const d = 0.3989423 * Math.exp(-z * z / 2);
+    const p = d * t * (0.3193815 + t * (-0.3565638 + t * (1.781478 + t * (-1.821256 + t * 1.330274))));
+    return z > 0 ? 1 - p : p;
+  }
+  function fenton(sexo, gaWeeks, pesoG) {
+    const tab = FENTON[sexo === 'M' ? 'M' : sexo === 'F' ? 'F' : ''];
+    if (!tab || !isFinite(gaWeeks) || !(pesoG > 0)) return null;
+    const day = Math.round(gaWeeks * 7);
+    if (day < 157 || day > 350) return null;
+    const [M, Su, Sl] = tab[day - 157];
+    const z = pesoG >= M ? (pesoG - M) / (Su * M) : (pesoG - M) / (Sl * M);
+    const pct = normCdf(z) * 100;
+    const cat = pct < 10 ? 'bajo' : pct > 90 ? 'elevado' : 'adecuado';
+    return { z, pct, cat, M };
+  }
+  function clasEG(w) {
+    if (!isFinite(w)) return '';
+    if (w < 28) return 'pretérmino extremo'; if (w < 32) return 'muy pretérmino';
+    if (w < 34) return 'pretérmino moderado'; if (w < 37) return 'pretérmino tardío';
+    if (w < 42) return 'de término'; return 'postérmino';
+  }
+
   // ---------- exploración física (hoja 2): fuente única de verdad ----------
   // v: valor normal ('✓' = palomita dibujada). f/m: valor normal según sexo.
   const EXAM = [
@@ -428,7 +511,7 @@ body.pre .fullOnly{display:none!important}
       { k: 'fascies', label: 'Fascies', x: 289, y: 676, w: 80, v: 'No característica' },
       { k: 'movs', label: 'Movimientos anormales', x: 449, y: 676, w: 95, v: 'Ausentes' },
       { k: 'lesiones', label: 'Lesiones dérmicas', x: 144, y: 667, w: 112, v: 'Ausentes' },
-      { k: 'postura', label: 'Postura', x: 289, y: 667, w: 88, v: 'En flexión' },
+      { k: 'postura', label: 'Postura', x: 289, y: 667, w: 88, v: 'Libremente escogida' },
       { k: 'resp', label: 'Tipo de respiración', x: 444, y: 667, w: 100, v: 'Toracoabdominal' },
       { k: 'sabd', label: 'Signos abdominales', x: 148, y: 658, w: 200, v: 'Sin alteraciones' } ] },
     { key: 'cabeza', title: 'Cabeza', fields: [
@@ -583,7 +666,7 @@ body.pre .fullOnly{display:none!important}
     const fDoc = fmtFecha(d.fechaDoc) || fmtFecha(now.toISOString().slice(0, 10));
     const hDoc = d.horaDoc || now.toTimeString().slice(0, 5);
     const fNac = fmtFecha(d.fechaNac);
-    const edad = edadRN(d.fechaNac, d.horaNac, now);
+    const edad = 'Recién nacido';
     const grupoM = (d.grupoM || '') + (d.rhM ? (d.rhM === '+' ? ' +' : ' -') : '');
     const grupoP = (d.grupoP || '') + (d.rhP ? (d.rhP === '+' ? ' +' : ' -') : '');
 
@@ -824,7 +907,7 @@ body.pre .fullOnly{display:none!important}
     // diagnósticos
     fitPara(p3, d.dxRN, 163, 205, 412, 181, { size: 7.5, lh: 12 });
     const EST = { Estable: [102, 128.7], Delicado: [130.9, 162], Grave: [164.3, 186] };
-    ring(p3, ...(EST[d.estado] || EST.Estable), 176.9, 8);
+    // Estado de salud: se deja sin marcar (lo decide el médico a mano)
     const PRO = { Bueno: [248.5, 271.6], Malo: [273.8, 291.2], Reservado: [293.4, 399.7] };
     ring(p3, ...(PRO[d.pronostico] || PRO.Bueno), 176.9, 8);
     txt(p3, d.envio, 497, 178, { size: 7.5, w: 80, bold: true });
@@ -872,7 +955,7 @@ body.pre .fullOnly{display:none!important}
       txt(p5, d.direccion, 75, 633, { size: 8, w: 505, color: BLACK });
       fitPara(p5, dx, 125, 541, 455, 505, { size: 8.5, color: BLACK });
       txt(p5, [d.adscrito || d.tratante].filter(Boolean).join(''), 145, 125, { size: 8, w: 190, center: true, color: BLACK });
-      txt(p5, madre + ' (madre)', 420, 125, { size: 8, w: 200, center: true, color: BLACK });
+      if (madre) txt(p5, madre + ' (madre)', 420, 125, { size: 8, w: 200, center: true, color: BLACK });
     }
     if (!PRE) fill393(pages[4], d.dxRN);
 
@@ -885,6 +968,10 @@ body.pre .fullOnly{display:none!important}
       txt(p6, rn, 145, 659, { size: 8.5, w: 190, bold: true });
       txt(p6, edad, 345, 651, { size: 8.5, w: 75 });
       xbox(p6, sexo === 'F' ? 449.5 : 563, 656, 3);
+      const fhNac = fNac ? fNac + (d.horaNac ? '  ' + d.horaNac + ' hrs' : '') : '';
+      txt(p6, fhNac, 156, 620, { size: 9, w: 200 });          // 7/ fecha y hora del nacimiento
+      txt(p6, fhNac, 158, 605, { size: 9, w: 200 });          // 8/ fecha y hora de la evaluación (al nacer)
+      txt(p6, fNac ? '0 minutos' : '', 236, 590, { size: 9, w: 120 }); // 9/ edad al momento de la evaluación
     }
 
     // =================== HOJA 7 (cuidados RN) ===================
@@ -933,7 +1020,7 @@ body.pre .fullOnly{display:none!important}
     return await pdf.save();
   }
 
-  G.ExpedienteRN = { C393, buildExpediente, apellidos, rnDe, fmtFecha, edadRN, EXAM, REFLEJOS, CONSENT, normalDe };
+  G.ExpedienteRN = { parseGA, fenton, clasEG, C393, buildExpediente, apellidos, rnDe, fmtFecha, edadRN, EXAM, REFLEJOS, CONSENT, normalDe };
 })(typeof window !== 'undefined' ? window : globalThis);
 </script>
 <script>
@@ -941,6 +1028,14 @@ const BASE_B64 = "JVBERi0xLjQKJeLjz9MKMSAwIG9iago8PAovUHJvZHVjZXIgKHB5cGRmKQo+Pg
 (function(){
 'use strict';
 const E = window.ExpedienteRN, $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+// Safari/iPad puede "restaurar" valores de formulario por posición al reabrir la app y meterlos en campos equivocados.
+// Al iniciar, cada campo vuelve a su valor original; los casos guardados se cargan después desde la lista.
+$$('input,select,textarea').forEach(el => {
+  el.setAttribute('autocomplete', 'off');
+  if (el.type === 'checkbox' || el.type === 'radio') el.checked = el.defaultChecked;
+  else if (el.tagName === 'SELECT') [...el.options].forEach(o => o.selected = o.defaultSelected);
+  else if (el.type !== 'file') el.value = el.defaultValue;
+});
 const toast = (m, ms) => { const t = $('#toast'); t.textContent = m; t.classList.add('show'); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('show'), ms || 2600); };
 const pad = n => String(n).padStart(2, '0');
 const todayIso = () => { const d = new Date(); return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`; };
@@ -996,7 +1091,7 @@ function renderExam() {
         const n = E.normalDe(f, sexo()); const def = f.abn !== undefined ? f.abn : n;
         const cur = st.vals[f.k] !== undefined && st.vals[f.k] !== '' ? st.vals[f.k] : def;
         const l = document.createElement('label'); l.className = 'f c4';
-        l.innerHTML = `${f.label}<input value="${String(cur === '✓' ? 'SÍ' : cur).replace(/"/g,'&quot;')}">`;
+        l.innerHTML = `${f.label}<input autocomplete="off" value="${String(cur === '✓' ? 'SÍ' : cur).replace(/"/g,'&quot;')}">`;
         const inp = l.querySelector('input');
         const mark = () => inp.classList.toggle('chg', inp.value !== String(def === '✓' ? 'SÍ' : def));
         mark();
@@ -1025,21 +1120,24 @@ $('#madre').addEventListener('input', () => { if (!rnManual) { $('#rn').value = 
 $('#rn').addEventListener('input', () => { rnManual = $('#rn').value.trim() !== ''; $('#rnHint').textContent = rnManual ? 'editado' : 'auto'; if (!rnManual) $('#rn').value = E.rnDe($('#madre').value); });
 function autoDx() {
   if (dxManual) return;
-  const c = parseFloat(($('[data-k=capurro]').value || '').replace(',', '.'));
+  const raw = ($('[data-k=capurro]').value || '').trim();
+  const w = E.parseGA(raw);
   const p = parseFloat($('[data-k=peso]').value);
-  if (!c) { $('#dxRN').value = ''; return; }
-  let t = c < 37 ? 'pretérmino' : c >= 42 ? 'postérmino' : 'de término';
-  let s = `Recién nacido ${t} de ${$('[data-k=capurro]').value} SDG por Capurro.`;
-  if (p) {
-    if (p < 1500) s += ' Muy bajo peso al nacer.';
-    else if (p < 2500) s += ' Bajo peso al nacer.';
-    else if (p > 4000) s += ' Peso elevado al nacer (macrosómico).';
-    else if (c >= 37 && c < 42) s += ' Peso adecuado para la edad gestacional.';
+  const hint = $('#dxHint');
+  if (!raw || !isFinite(w)) { $('#dxRN').value = ''; hint.textContent = '(se genera solo con Capurro, peso y sexo; puedes editarlo)'; return; }
+  let s = `Recién nacido ${E.clasEG(w)} de ${raw} SDG por Capurro`;
+  const f = E.fenton(radioVal('sexo'), w, p);
+  if (p > 0 && f) {
+    s += `, ${Math.round(p)} g, con peso ${f.cat} para la edad gestacional (percentil ${Math.max(1, Math.min(99, Math.round(f.pct)))} de Fenton).`;
+    hint.textContent = `Fenton 2025 · ${radioVal('sexo') === 'M' ? 'masculino' : 'femenino'} · mediana para ${raw} SDG: ${Math.round(f.M)} g`;
+  } else {
+    s += p > 0 ? `, ${Math.round(p)} g.` : '.';
+    hint.textContent = !radioVal('sexo') ? '(elige el sexo para calcular el percentil de Fenton)' : !(p > 0) ? '(escribe el peso para calcular el percentil de Fenton)' : '(fuera del rango de Fenton: 22+3 a 50 SDG)';
   }
-  if (!$('#ucinOn').checked && c >= 37 && c < 42 && (!p || (p >= 2500 && p <= 4000))) s += ' Sano.';
   $('#dxRN').value = s;
 }
 ['capurro', 'peso'].forEach(k => $(`[data-k=${k}]`).addEventListener('input', autoDx));
+$$('input[name=sexo]').forEach(i => i.addEventListener('change', autoDx));
 $('#dxRN').addEventListener('input', () => { dxManual = $('#dxRN').value.trim() !== ''; });
 const IND_AC = `1. Alojamiento conjunto con la madre.
 2. Seno materno a libre demanda.
@@ -1066,7 +1164,7 @@ $$('input[name=sexo]').forEach(i => i.addEventListener('change', renderExam));
 $('#ucinOn').addEventListener('change', () => {
   const on = $('#ucinOn').checked; $('#ucinBox').style.display = on ? '' : 'none';
   $('#envio').value = on ? 'UCIN' : 'Alojamiento conjunto';
-  if (on) { $('#e2').checked = true; $('#p3').checked = true; } else { $('#e1').checked = true; $('#p1').checked = true; }
+  if (on) { $('#p3').checked = true; } else { $('#p1').checked = true; }
   if (!indManual) $('#indicaciones').value = on ? IND_UCIN : IND_AC;
   autoDx();
 });
@@ -1087,7 +1185,7 @@ function renderUcTxt() {
     Object.keys(FL).forEach(f => {
       if (!ucEdited[k][f]) ucTxt[k][f] = def[f];
       const l = document.createElement('label'); l.className = 'f ' + (f === 'f19' || f === 'f15' ? 'c12' : 'c4');
-      l.innerHTML = FL[f] + (f === 'f19' || f === 'f15' ? '<textarea rows="2"></textarea>' : '<input>');
+      l.innerHTML = FL[f] + (f === 'f19' || f === 'f15' ? '<textarea rows="2" autocomplete="off"></textarea>' : '<input autocomplete="off">');
       const i = l.querySelector('input,textarea'); i.value = ucTxt[k][f];
       i.oninput = () => { ucTxt[k][f] = i.value; ucEdited[k][f] = true; };
       g.appendChild(l);
@@ -1114,7 +1212,7 @@ function collect() {
   d.alt = { oligo: d.pat.oligo, poli: d.pat.poli, rciu: d.pat.rciu };
   if (!d.hijosVivos && (d.partos || d.cesareas)) d.hijosVivos = String((+d.partos || 0) + (+d.cesareas || 0));
   d.ex = JSON.parse(JSON.stringify(exState)); d.reflejos = Object.assign({}, refl);
-  if (d.lugarNac === '') d.lugarNac = (d.unidad || 'HGE Dr. José María Rodríguez');
+  if (d.lugarNac === '') d.lugarNac = 'Ecatepec';
   d.ucin = { txt: ucTxt, on: $('#ucinOn').checked, servicio: $('#ucServ').value, cama: $('#ucCama').value.trim(), cvcTipo: $('#ucCvc').value, umbTipo: $('#ucUmb').value, dx: $('#ucDx').value.trim(), testigo1: $('#ucT1').value.trim(), testigo2: $('#ucT2').value.trim() };
   $$('.uc').forEach(c => d.ucin[c.dataset.u] = c.checked);
   return d;
@@ -1189,7 +1287,7 @@ $('#resShare').addEventListener('click', async () => {
 $('#resClose').addEventListener('click', () => { $('#res').style.display = 'none'; });
 let nuevoArmed = false;
 $('#nuevo').addEventListener('click', () => {
-  if (!nuevoArmed) { nuevoArmed = true; $('#nuevo').textContent = '¿Borrar? toca otra vez'; setTimeout(() => { nuevoArmed = false; $('#nuevo').textContent = 'Nuevo'; }, 3000); return; }
+  if (!nuevoArmed) { nuevoArmed = true; $('#nuevo').textContent = '¿Borrar? toca otra vez'; setTimeout(() => { nuevoArmed = false; $('#nuevo').textContent = 'Nuevo caso'; }, 3000); return; }
   location.reload();
 });
 
@@ -1252,13 +1350,16 @@ function saveCase(opt) {
   if (madre.split(/\s+/).filter(Boolean).length < 2) { warn('Escribe el nombre completo de la madre para poder guardar el caso.'); $('#madre').focus(); return false; }
   const a = getCases(); const now = Date.now();
   let c = curId && a.find(x => x.id === curId);
+  const norm = t => String(t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\s+/g, ' ').trim();
+  let nuevoPorNombre = false;
+  if (c && norm(c.madre) !== norm(madre)) { c = null; curId = null; nuevoPorNombre = true; } // otra paciente: no sobrescribir
   if (!c) { c = { id: 'c' + now.toString(36) + Math.random().toString(36).slice(2, 6), creado: now, estado: 'prellenado' }; a.push(c); curId = c.id; }
   c.madre = madre; c.rn = $('#rn').value.trim() || E.rnDe(madre); c.expediente = $('[data-k=expediente]').value.trim();
   c.actualizado = now; c.modo = modo; c.snap = snapshot();
   if (opt.estado) c.estado = opt.estado;
   if (!putCases(a)) return false;
   renderCases(); showCur(); warn('');
-  if (!opt.quiet) toast('Guardado en este dispositivo ✓');
+  if (!opt.quiet || nuevoPorNombre) toast(nuevoPorNombre ? 'Otra madre: se guardó como caso NUEVO ✓' : 'Guardado en este dispositivo ✓');
   return true;
 }
 function openCase(id, m) {

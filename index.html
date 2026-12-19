@@ -155,7 +155,7 @@ select{-webkit-appearance:none;appearance:none;background-image:linear-gradient(
 </head>
 <body>
 <header>
-  <h1><span class="logo">RN</span>Expediente RN <span class="st">· llenado rápido</span></h1>
+  <h1><span class="logo">RN</span>Expediente RN <span class="st">· llenado rápido · v4</span></h1>
   <span class="pill" id="baseSt">PDF base…</span>
 </header>
 <main>
@@ -186,7 +186,7 @@ select{-webkit-appearance:none;appearance:none;background-image:linear-gradient(
     <div class="c12 rn"><b>PACIENTE&nbsp;→</b><input id="rn" data-k="rn" placeholder="RN Apellido Apellido"><span class="hint" id="rnHint">auto</span></div>
     <label class="f c3 req">No. expediente<input data-k="expediente" inputmode="numeric" placeholder="123456"></label>
     <label class="f c3 req birth">Fecha de nacimiento<input type="date" data-k="fechaNac" id="fechaNac"></label>
-    <label class="f c3 req birth">Hora (24 h)<input type="time" data-k="horaNac" placeholder="22:40"></label>
+    <label class="f c3 req birth">Hora (24 h)<input class="hhmm" data-k="horaNac" inputmode="numeric" maxlength="5" placeholder="HH:MM  ej. 22:40"></label>
     <div class="c3 birth"><div class="hint" style="font-weight:600;margin-bottom:4px">Sexo</div>
       <div class="seg" data-r="sexo"><input type="radio" name="sexo" id="sxF" value="F"><label for="sxF">Femenino</label><input type="radio" name="sexo" id="sxM" value="M"><label for="sxM">Masculino</label></div></div>
     <label class="f c3 s">Grupo madre<select data-k="grupoM"><option></option><option>O</option><option>A</option><option>B</option><option>AB</option></select></label>
@@ -249,6 +249,7 @@ select{-webkit-appearance:none;appearance:none;background-image:linear-gradient(
   <h2><span class="n">5</span>Diagnóstico y plan</h2>
   <div class="grid">
     <label class="f c12">Diagnósticos del RN <span class="hint" id="dxHint">(se genera solo con Capurro y peso; puedes editarlo)</span><textarea data-k="dxRN" id="dxRN" rows="2"></textarea></label>
+    <p class="hint c12" style="margin:-2px 0 0;font-size:11px;line-height:1.35">Referencias: peso para la edad gestacional con <b>Fenton 2025</b> (Fenton TR, Elmrayed S, Alshaikh BN. Paediatr Perinat Epidemiol. 2025;39(6):543-555), valores aproximados de las curvas impresas (paquete growthcleanr 3.0.1); bajo &lt;p10, adecuado p10–p90, elevado &gt;p90. Peso para el nacimiento según la OMS: bajo &lt;2,500 g, muy bajo &lt;1,500 g, extremadamente bajo &lt;1,000 g; alto (macrosomía) ≥4,000 g.</p>
     <div class="c4"><div class="hint" style="font-weight:600;margin-bottom:4px">Pronóstico</div>
       <div class="seg"><input type="radio" name="pronostico" id="p1" value="Bueno" checked><label for="p1">Bueno</label><input type="radio" name="pronostico" id="p2" value="Malo"><label for="p2">Malo</label><input type="radio" name="pronostico" id="p3" value="Reservado"><label for="p3">Reservado</label></div></div>
     <label class="f c4">Se envía a<input data-k="envio" id="envio" value="Alojamiento conjunto"></label>
@@ -371,7 +372,7 @@ select{-webkit-appearance:none;appearance:none;background-image:linear-gradient(
     <label class="f c6">Lugar de nacimiento<input data-k="lugarNac" id="lugarNac" value="Ecatepec"></label>
     </div></div>
     <label class="f c3 s">Fecha del documento<input type="date" data-k="fechaDoc" id="fechaDoc"></label>
-    <label class="f c3 s">Hora del documento<input type="time" data-k="horaDoc" id="horaDoc"></label>
+    <label class="f c3 s">Hora del documento<input class="hhmm" data-k="horaDoc" id="horaDoc" inputmode="numeric" maxlength="5" placeholder="HH:MM"></label>
   </div>
 </details>
 
@@ -630,7 +631,7 @@ select{-webkit-appearance:none;appearance:none;background-image:linear-gradient(
   // ---------- consentimientos UCIN sobre el formato oficial 393-24 ----------
   const GEN15 = 'Química sanguínea, biometría hemática, tiempos de coagulación, gasometría, ultrasonido, radiografía';
   const C393 = {
-    hosp: { t: 'Hospitalización', f15: GEN15, f16: 'NO AMERITA', f17: 'HOSPITALIZACIÓN EN UCIN / MEDICINA INTERNA NEONATAL', f18: 'NO AMERITA',
+    hosp: { t: 'Hospitalización', f15: GEN15, f16: 'NO AMERITA', f17: 'HOSPITALIZACIÓN', f18: 'NO AMERITA',
       f19: 'CAÍDAS, MULTIPUNCIÓN, SANGRADO, INFECCIONES INTRAHOSPITALARIAS, SEPSIS, MUERTE' },
     picc: { t: 'Catéter percutáneo', f15: 'NO AMERITA', f16: 'NO AMERITA', f17: 'COLOCACIÓN DE CATÉTER PERCUTÁNEO', f18: 'NO AMERITA',
       f19: 'MULTIPUNCIONES, INFECCIONES EN SITIO DE PUNCIÓN, SEPSIS, SANGRADO, HEMATOMAS, HEMORRAGIA, TROMBO, CHOQUE SÉPTICO/HIPOVOLÉMICO, MUERTE' },
@@ -1118,6 +1119,21 @@ function renderRefl() {
 let rnManual = false, dxManual = false, indManual = false;
 $('#madre').addEventListener('input', () => { if (!rnManual) { $('#rn').value = E.rnDe($('#madre').value); } });
 $('#rn').addEventListener('input', () => { rnManual = $('#rn').value.trim() !== ''; $('#rnHint').textContent = rnManual ? 'editado' : 'auto'; if (!rnManual) $('#rn').value = E.rnDe($('#madre').value); });
+// ---------- hora en formato 24 h (HH:MM), igual en iPhone, iPad y computadora ----------
+$$('input.hhmm').forEach(i => {
+  i.addEventListener('input', () => {
+    const d = i.value.replace(/\D/g, '').slice(0, 4);
+    i.value = d.length > 2 ? d.slice(0, 2) + ':' + d.slice(2) : d;
+    i.setCustomValidity('');
+  });
+  i.addEventListener('blur', () => {
+    const d = i.value.replace(/\D/g, '');
+    if (!d) return;
+    const hh = d.length <= 2 ? +d : +d.slice(0, d.length - 2), mm = d.length <= 2 ? 0 : +d.slice(-2);
+    if (hh > 23 || mm > 59) { i.style.borderColor = 'var(--bad)'; warn('Hora inválida: usa formato de 24 horas, por ejemplo 00:05 o 22:40.'); return; }
+    i.style.borderColor = ''; i.value = pad(hh) + ':' + pad(mm);
+  });
+});
 function autoDx() {
   if (dxManual) return;
   const raw = ($('[data-k=capurro]').value || '').trim();
@@ -1127,11 +1143,12 @@ function autoDx() {
   if (!raw || !isFinite(w)) { $('#dxRN').value = ''; hint.textContent = '(se genera solo con Capurro, peso y sexo; puedes editarlo)'; return; }
   let s = `Recién nacido ${E.clasEG(w)} de ${raw} SDG por Capurro`;
   const f = E.fenton(radioVal('sexo'), w, p);
+  const pn = !(p > 0) ? '' : p < 1000 ? 'extremadamente bajo' : p < 1500 ? 'muy bajo' : p < 2500 ? 'bajo' : p >= 4000 ? 'alto' : 'adecuado';
   if (p > 0 && f) {
-    s += `, ${Math.round(p)} g, con peso ${f.cat} para la edad gestacional (percentil ${Math.max(1, Math.min(99, Math.round(f.pct)))} de Fenton).`;
+    s += `, ${Math.round(p)} g, con peso ${f.cat} para la edad gestacional (percentil ${Math.max(1, Math.min(99, Math.round(f.pct)))} de Fenton) y peso ${pn} para el nacimiento.`;
     hint.textContent = `Fenton 2025 · ${radioVal('sexo') === 'M' ? 'masculino' : 'femenino'} · mediana para ${raw} SDG: ${Math.round(f.M)} g`;
   } else {
-    s += p > 0 ? `, ${Math.round(p)} g.` : '.';
+    s += p > 0 ? `, ${Math.round(p)} g, con peso ${pn} para el nacimiento.` : '.';
     hint.textContent = !radioVal('sexo') ? '(elige el sexo para calcular el percentil de Fenton)' : !(p > 0) ? '(escribe el peso para calcular el percentil de Fenton)' : '(fuera del rango de Fenton: 22+3 a 50 SDG)';
   }
   $('#dxRN').value = s;

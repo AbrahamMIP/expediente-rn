@@ -1,1 +1,41 @@
-{"name":"Expediente RN","short_name":"Expediente RN","start_url":"./index.html","scope":"./","display":"standalone","background_color":"#f3f6f9","theme_color":"#0f2742","icons":[{"src":"icon-192.png","sizes":"192x192","type":"image/png"},{"src":"icon-512.png","sizes":"512x512","type":"image/png"}]}
+{
+ "name": "Perinatales",
+ "short_name": "Perinatales",
+ "description": "Expediente del recién nacido en el formato oficial, sin internet",
+ "lang": "es-MX",
+ "dir": "ltr",
+ "start_url": "./index.html",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#17226B",
+ "theme_color": "#17226B",
+ "categories": [
+  "medical"
+ ],
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-maskable-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "maskable"
+  },
+  {
+   "src": "icon-maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
